@@ -1,0 +1,21 @@
+index.html <!DOCTYPE html>
+<html>
+<head>
+  <title>Ubicación aproximada</title>
+</head>
+<body>
+  <h2>Tu ubicación aproximada:</h2>
+  <p id="location"></p>
+
+  <script>
+    fetch("https://ipapi.co/json/")
+      .then(response => response.json())
+      .then(data => {
+        document.getElementById("location").innerHTML =
+          "Ciudad: " + data.city + "<br>" +
+          "Estado: " + data.region + "<br>" +
+          "País: " + data.country_name;
+      });
+  </script>
+</body>
+</html>
